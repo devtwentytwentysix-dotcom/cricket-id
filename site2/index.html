@@ -49,8 +49,8 @@ h2{font-size:clamp(34px,5.4vw,60px);font-weight:700;letter-spacing:-.035em;line-
 h2 i{font-style:normal;color:var(--mut)}
 .c{text-align:center}.c .p{max-width:600px;margin:0 auto}
 .p{font-size:19px;color:var(--mut)}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px}
-.tile{background:var(--grey);border-radius:28px;padding:34px 30px;text-align:left;transition:transform .3s}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:48px}
+.tile{background:var(--grey);border-radius:28px;padding:30px 24px;text-align:left;transition:transform .3s}
 .tile:hover{transform:translateY(-6px)}
 .tile .n{width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:600;font-size:19px}
 .tile h3{font-size:25px;letter-spacing:-.02em;margin:22px 0 8px}
@@ -95,6 +95,20 @@ footer p{border-top:1px solid var(--line);padding-top:18px}
  .steps,.bento,.plans{grid-template-columns:1fr}.b.wide{grid-column:auto}
  .phone{width:270px;height:360px}.sticky{display:block}.end{margin:0 12px;padding:60px 20px}
 }
+.what{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:40px;text-align:left}
+.what .tile p+p{margin-top:12px}.what ul{list-style:none}.what li{padding:13px 0;border-top:1px solid #dcdce0;font-size:17px}.what li:first-child{border:0}
+.what li::before{content:"✓";color:#19914f;font-weight:700;margin-right:10px}
+.mini{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:44px;text-align:left}
+.mini div{background:var(--grey);border-radius:22px;padding:24px 22px}.mini span{font-size:28px}
+.mini h3{font-size:19px;letter-spacing:-.02em;margin:10px 0 4px}.mini p{font-size:14px;color:var(--mut)}
+.tags{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+.tags span{border:1px solid var(--line);border-radius:99px;padding:9px 18px;font-size:15px}
+.h3c{font-size:24px;letter-spacing:-.02em;margin-top:44px}
+.cmp{width:100%;border-collapse:collapse;margin-top:44px;text-align:left;font-size:17px}
+.cmp th,.cmp td{padding:18px 16px;border-bottom:1px solid var(--line)}
+.cmp th{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.cmp td:first-child{color:var(--mut);width:24%}.cmp td:nth-child(2){font-weight:600;background:#f0f7ff}.cmp th:nth-child(2){background:#f0f7ff;color:var(--blue)}.cmp td:nth-child(3){color:var(--mut)}
+@media(max-width:860px){.what,.mini{grid-template-columns:1fr 1fr}.what{grid-template-columns:1fr}.cmp{font-size:14px}.cmp th,.cmp td{padding:12px 8px}}
 </style>
 </head>
 <body>
@@ -127,14 +141,24 @@ footer p{border-top:1px solid var(--line);padding-top:18px}
   <div><h4>One ID</h4><p>Sports & live games</p></div>
 </div></div>
 
+<section class="c" style="padding-bottom:0"><div class="wrap">
+  <p class="k">The basics</p>
+  <h2>What is a cricket ID?</h2>
+  <div class="what">
+    <div class="tile"><p style="font-size:19px;color:var(--ink)">A cricket ID is your personal account for playing on live cricket matches. It holds your balance, your bets and your history in one place.</p><p>The same ID also works for football, tennis and live casino games, on your phone or your laptop.</p></div>
+    <div class="tile"><ul><li>Play live on IPL, T20, ODI, Test and WPL matches</li><li>See live odds and session markets</li><li>Deposit and withdraw by UPI</li><li>One balance for sports and casino games</li></ul></div>
+  </div>
+</div></section>
+
 <section id="how" class="c"><div class="wrap">
   <p class="k">How it works</p>
-  <h2>Three steps.<br><i>That's really it.</i></h2>
+  <h2>Four steps.<br><i>That's really it.</i></h2>
   <p class="p">Everything happens in a single WhatsApp chat with a real person.</p>
   <div class="steps">
     <div class="tile"><div class="n">1</div><h3>Say hi.</h3><p>Tap the button. WhatsApp opens with your message already written.</p></div>
-    <div class="tile"><div class="n">2</div><h3>Add funds.</h3><p>Pay by UPI or bank transfer and share the screenshot in the chat.</p></div>
-    <div class="tile"><div class="n">3</div><h3>Start playing.</h3><p>Get your username and password, log in, and you're on the pitch.</p></div>
+    <div class="tile"><div class="n">2</div><h3>Share your name.</h3><p>Your name and number are enough. No documents, no long forms.</p></div>
+    <div class="tile"><div class="n">3</div><h3>Add funds.</h3><p>Pay by UPI or bank transfer and share the screenshot in the chat.</p></div>
+    <div class="tile"><div class="n">4</div><h3>Start playing.</h3><p>Get your username and password, log in, and you're on the pitch.</p></div>
   </div>
 </div></section>
 
@@ -150,6 +174,16 @@ footer p{border-top:1px solid var(--line);padding-top:18px}
   </div>
 </div></section>
 
+<section class="c" style="padding-top:0"><div class="wrap">
+  <p class="k">All year round</p>
+  <h2>Every big tournament.<br><i>One ID.</i></h2>
+  <div class="mini"><div><span>🏆</span><h3>IPL</h3><p>Match, toss, session and player markets.</p></div><div><span>🌍</span><h3>T20 World Cup</h3><p>Every match plus the outright winner.</p></div><div><span>🏏</span><h3>ODI World Cup</h3><p>Match result, sessions and top batter.</p></div><div><span>👩</span><h3>WPL</h3><p>Full markets for the women's league.</p></div><div><span>🇦🇺</span><h3>Big Bash</h3><p>Live match and session markets all season.</p></div><div><span>🔥</span><h3>The Ashes</h3><p>Session runs, day results, series winner.</p></div><div><span>🏟️</span><h3>Ranji Trophy</h3><p>Domestic first-class cricket.</p></div><div><span>⚽</span><h3>Football & tennis</h3><p>Leagues, cups and Grand Slams.</p></div></div>
+  <h3 class="h3c">More than match winner.</h3>
+  <div class="tags"><span>Match winner</span><span>Top batter</span><span>Top bowler</span><span>Total runs</span><span>Session / fancy</span><span>Powerplay runs</span><span>Fall of next wicket</span><span>Player of the match</span><span>Series winner</span></div>
+  <h3 class="h3c">And more than cricket.</h3>
+  <div class="tags"><span>Teen Patti</span><span>Andar Bahar</span><span>Dragon Tiger</span><span>Roulette</span><span>Baccarat</span><span>Blackjack</span><span>Slots</span></div>
+</div></section>
+
 <section id="plans" class="c" style="background:var(--grey)"><div class="wrap">
   <p class="k">Choose your ID</p>
   <h2>Find the one<br><i>that fits you.</i></h2>
@@ -160,12 +194,20 @@ footer p{border-top:1px solid var(--line);padding-top:18px}
   </div>
 </div></section>
 
+<section class="c" style="padding-bottom:0"><div class="wrap">
+  <p class="k">What to expect</p>
+  <h2>Simple here.<br><i>Often not elsewhere.</i></h2>
+  <table class="cmp"><tr><th></th><th>Crease ID</th><th>The usual way</th></tr><tr><td>Getting your ID</td><td>A few minutes, in one chat</td><td>Long sign-up forms</td></tr><tr><td>Support</td><td>A real person, 24/7 on WhatsApp</td><td>Email tickets or no reply</td></tr><tr><td>Withdrawals</td><td>Timing confirmed before we process</td><td>No clear answer on timing</td></tr><tr><td>Payments</td><td>UPI, wallets and bank transfer</td><td>One method only</td></tr><tr><td>Limits</td><td>Told upfront before you deposit</td><td>Found out later</td></tr></table>
+  <div class="mini"><div><span>🔒</span><h3>Private details</h3><p>Your name, number and payment details stay in your chat with us.</p></div><div><span>🧾</span><h3>Clear payouts</h3><p>We tell you limits and timing before you deposit or withdraw.</p></div><div><span>💬</span><h3>Real support</h3><p>A person answers on WhatsApp, in Hindi or English.</p></div><div><span>🛑</span><h3>Responsible play</h3><p>Set your own budget. Ask us any time to pause or close your ID.</p></div></div>
+</div></section>
+
 <section id="faq" class="c"><div class="wrap">
   <h2>Questions? Answers.</h2>
   <div class="faq">
     <details open><summary>What exactly is a cricket ID?</summary><p>It's your personal login for an online cricket and games platform. We set it up and send the username and password to you on WhatsApp.</p></details>
     <details><summary>How fast will I get it?</summary><p>Usually about 2 minutes after your first deposit is confirmed.</p></details>
     <details><summary>How do withdrawals work?</summary><p>Send a request in the same chat with the amount and your UPI or bank details. We'll tell you the timing before we process it.</p></details>
+    <details><summary>Can I use one ID for cricket and casino games?</summary><p>Yes. The same ID and balance work for cricket, other sports, live casino and card games.</p></details><details><summary>Which matches can I play on?</summary><p>IPL, T20 and ODI World Cups, WPL, Big Bash, Tests, domestic cricket, plus football and tennis.</p></details><details><summary>How can I pay?</summary><p>UPI, Google Pay, PhonePe, Paytm or a bank transfer (IMPS). Send the payment screenshot in the chat.</p></details><details><summary>Can I ask for a specific platform?</summary><p>Yes. Tell us the platform you prefer when you message us and we'll confirm if we can set it up.</p></details><details><summary>Is my information safe?</summary><p>Your details are used only to create and run your ID. We don't share them with anyone for marketing.</p></details>
     <details><summary>Who can get an ID?</summary><p>Adults aged 18 and over. Please check that online gaming is permitted where you live before you sign up.</p></details>
   </div>
 </div></section>
