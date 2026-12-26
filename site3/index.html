@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stumpz — Cricket ID in One WhatsApp Chat</title>
+<meta name="description" content="Get your cricket ID in one WhatsApp chat. See exactly how it works, then message us — we reply in minutes, 24/7.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#f6f1e4;--ink:#10241a;--green:#0f3d2a;--deep:#0a2a1d;--lime:#c8f24b;--mut:#5c6b62;--card:#fffdf6;--line:#e2dbc8;--ball:#d83a2b}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"DM Sans",system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.55}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+h1,h2,h3,.d{font-family:"Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.03em;line-height:1.02}
+header{padding:18px 0}
+.nav{display:flex;align-items:center;gap:26px}
+.logo{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;font-size:26px;display:flex;align-items:center;gap:8px}
+.logo i{width:14px;height:14px;border-radius:50%;background:var(--ball);display:inline-block;box-shadow:inset -3px -3px 0 rgba(0,0,0,.2)}
+.nav nav{margin-left:auto;display:flex;gap:24px;font-weight:500;font-size:15px}
+.nav nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--ink);color:var(--lime);font-weight:700;font-size:16px;padding:15px 24px;border-radius:14px;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--lime),4px 4px 0 2px var(--ink);transition:transform .12s,box-shadow .12s;cursor:pointer}
+.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--lime),2px 2px 0 2px var(--ink)}
+.btn.lime{background:var(--lime);color:var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.btn.lime:hover{box-shadow:2px 2px 0 var(--ink)}
+.btn.sm{padding:10px 16px;font-size:14px;box-shadow:3px 3px 0 var(--lime),3px 3px 0 2px var(--ink)}
+.hero{padding:34px 0 70px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}
+.live{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1.5px solid var(--ink);border-radius:99px;padding:6px 14px;font-size:14px;font-weight:700}
+.live b{width:9px;height:9px;border-radius:50%;background:#1fb866;animation:p 1.4s infinite}
+@keyframes p{50%{opacity:.25}}
+h1{font-size:clamp(44px,7vw,84px);font-weight:800;margin:20px 0 18px}
+h1 mark{background:var(--lime);padding:0 .12em;border-radius:10px;color:inherit;display:inline-block;rotate:-1.5deg}
+.lead{font-size:19px;color:var(--mut);max-width:500px}
+.cta{display:flex;flex-wrap:wrap;gap:18px;align-items:center;margin:30px 0 24px}
+.cta small{font-size:14px;color:var(--mut)}
+.facts{display:flex;gap:28px;flex-wrap:wrap;border-top:1.5px dashed var(--line);padding-top:20px}
+.facts div{font-size:14px;color:var(--mut)}.facts b{display:block;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:26px;color:var(--ink)}
+.chat{background:#e9e2d0;border:2px solid var(--ink);border-radius:26px;overflow:hidden;box-shadow:10px 10px 0 var(--green);max-width:420px;margin-left:auto;width:100%}
+.chat .top{background:var(--green);color:#fff;padding:14px 18px;display:flex;align-items:center;gap:12px}
+.av{width:38px;height:38px;border-radius:50%;background:var(--lime);color:var(--ink);display:grid;place-items:center;font-weight:800}
+.chat .top small{display:block;font-size:12px;opacity:.75}
+.msgs{padding:18px 14px;display:flex;flex-direction:column;gap:9px;min-height:330px}
+.m{max-width:82%;padding:10px 13px;border-radius:14px;font-size:14.5px;opacity:0;translate:0 8px;animation:in .4s forwards}
+.m.me{align-self:flex-end;background:#d6f7b8;border-bottom-right-radius:4px}
+.m.us{align-self:flex-start;background:#fff;border-bottom-left-radius:4px}
+.m code{font:700 13px ui-monospace,monospace;background:#f1eddf;padding:2px 6px;border-radius:5px}
+.m:nth-child(1){animation-delay:.3s}.m:nth-child(2){animation-delay:1.1s}.m:nth-child(3){animation-delay:1.9s}.m:nth-child(4){animation-delay:2.7s}.m:nth-child(5){animation-delay:3.5s}
+@keyframes in{to{opacity:1;translate:0 0}}
+.chat a.send{display:flex;align-items:center;justify-content:space-between;margin:0 14px 14px;background:#fff;border:1.5px solid var(--ink);border-radius:99px;padding:11px 12px 11px 18px;font-size:14px;color:var(--mut)}
+.chat a.send b{background:var(--green);color:var(--lime);border-radius:99px;padding:7px 14px;font-size:13px}
+.demo{font-size:12px;color:var(--mut);text-align:right;margin-top:16px}
+.band{background:var(--green);color:var(--cream);padding:16px 0;overflow:hidden;white-space:nowrap;border-block:2px solid var(--ink)}
+.band div{display:inline-block;animation:mq 26s linear infinite;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:600;font-size:20px}
+.band span{margin:0 22px}.band span::after{content:"●";color:var(--lime);margin-left:44px;font-size:12px;vertical-align:middle}
+@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:80px 0}
+h2{font-size:clamp(34px,5vw,58px);font-weight:800}
+.sub{color:var(--mut);font-size:18px;max-width:540px;margin-top:12px}
+.pitch{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:44px;border:2px solid var(--ink);border-radius:24px;overflow:hidden;background:var(--card)}
+.st{padding:32px 28px;border-right:2px solid var(--ink);position:relative}
+.st:last-child{border:0;background:var(--lime)}
+.st .n{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;font-size:15px;background:var(--ink);color:var(--cream);display:inline-block;padding:4px 12px;border-radius:99px}
+.st h3{font-size:28px;margin:18px 0 8px}
+.st p{color:var(--mut);font-size:16px}.st:last-child p{color:#31451a}
+.st .t{margin-top:18px;font-size:13px;font-weight:700}
+.dark{background:var(--deep);color:var(--cream)}
+.dark .sub{color:#a9bcae}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+.box{border:1.5px solid #24513b;border-radius:20px;padding:26px;background:#0e3324}
+.box .e{font-size:30px}
+.box h3{font-size:23px;margin:12px 0 6px}
+.box p{color:#a9bcae;font-size:15px}
+.box.hl{background:var(--lime);color:var(--ink);border-color:var(--lime)}.box.hl p{color:#31451a}
+.picker{background:var(--card);border:2px solid var(--ink);border-radius:24px;padding:34px;margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center;box-shadow:8px 8px 0 var(--ink)}
+.q{font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:0 0 10px}
+.q+.opts{margin-bottom:22px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{font:500 15px "DM Sans";padding:10px 16px;border-radius:99px;border:1.5px solid var(--ink);background:transparent;cursor:pointer;color:var(--ink)}
+.opts button.on{background:var(--ink);color:var(--lime)}
+.prev{background:#e9e2d0;border-radius:18px;padding:22px}
+.prev small{font-size:12px;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.prev p{background:#d6f7b8;border-radius:14px 14px 4px 14px;padding:13px 15px;margin:10px 0 18px;font-size:16px}
+.prev .btn{width:100%}
+.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px}
+details{border-bottom:1.5px solid var(--ink)}
+summary{list-style:none;cursor:pointer;padding:20px 0;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:600;font-size:21px;display:flex;justify-content:space-between;gap:14px}
+summary::after{content:"↓";transition:rotate .2s}details[open] summary::after{rotate:180deg}
+details p{padding-bottom:20px;color:var(--mut)}
+.end{background:var(--lime);border:2px solid var(--ink);border-radius:30px;padding:64px 28px;text-align:center;box-shadow:10px 10px 0 var(--ink)}
+.end h2{font-size:clamp(38px,6vw,72px)}
+.end p{margin:14px auto 28px;max-width:460px;font-size:18px;color:#31451a}
+footer{padding:44px 0 110px;font-size:13px;color:var(--mut)}
+.mb{display:none}.sticky{display:none;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 14px calc(12px + env(safe-area-inset-bottom));background:var(--cream);border-top:2px solid var(--ink)}
+.sticky .btn{width:100%;box-shadow:none}
+@media(max-width:900px){
+ .nav nav{display:none}.nav .btn{margin-left:auto}
+ .hero .wrap,.picker,.faq{grid-template-columns:1fr}.chat{margin:0 auto}
+ .pitch,.grid{grid-template-columns:1fr}.st{border-right:0;border-bottom:2px solid var(--ink)}
+ section{padding:56px 0}.sticky{display:block}.mb{display:inline}.dk{display:none}.picker{padding:22px}.faq{gap:20px}
+}
+@media(prefers-reduced-motion:reduce){.m{animation:none;opacity:1;translate:0}.band div{animation:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="logo" href="#"><i></i>Stumpz</a>
+  <nav><a href="#how">How it works</a><a href="#why">Why us</a><a href="#build">Build your message</a><a href="#faq">FAQ</a></nav>
+  <a class="btn sm" data-wa="Hi Stumpz, I want a Cricket ID">Get ID</a>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <div>
+    <span class="live"><b></b>We're online — replies in minutes</span>
+    <h1>Get your cricket ID in <mark>one chat.</mark></h1>
+    <p class="lead">No sign-up form. No app. You message us on WhatsApp, we send your ID. See the whole conversation <span class="dk">on the right →</span><span class="mb">below ↓</span></p>
+    <div class="cta"><a class="btn" data-wa="Hi Stumpz, I want a Cricket ID">💬 Start the chat</a><small>Takes about 2 minutes · 18+</small></div>
+    <div class="facts"><div><b>2 min</b>to get your ID</div><div><b>24/7</b>human support</div><div><b>UPI</b>in and out</div></div>
+  </div>
+  <div>
+    <div class="chat">
+      <div class="top"><div class="av">S</div><div><b>Stumpz Support</b><small>online</small></div></div>
+      <div class="msgs">
+        <div class="m me">Hi, I want a Cricket ID 🏏</div>
+        <div class="m us">Welcome! Minimum deposit is ₹500. Pay on this UPI and send the screenshot 👇</div>
+        <div class="m me">Done ✅ sent ₹1,000</div>
+        <div class="m us">Got it! Your ID is ready:<br>User: <code>stumpz•••</code> Pass: <code>••••••</code></div>
+        <div class="m us">Balance added. Enjoy the match! 🎉</div>
+      </div>
+      <a class="send" data-wa="Hi Stumpz, I want a Cricket ID"><span>Hi, I want a Cricket ID…</span><b>Send ➤</b></a>
+    </div>
+    <p class="demo">Example chat, shown to explain the steps.</p>
+  </div>
+</div></div>
+
+<div class="band"><div>
+  <span>Cricket</span><span>Football</span><span>Tennis</span><span>Live Casino</span><span>Teen Patti</span><span>Crash games</span><span>Kabaddi</span>
+  <span>Cricket</span><span>Football</span><span>Tennis</span><span>Live Casino</span><span>Teen Patti</span><span>Crash games</span><span>Kabaddi</span>
+</div></div>
+
+<section id="how"><div class="wrap">
+  <h2>Three balls.<br>That's the over.</h2>
+  <p class="sub">Here's everything that happens between "hi" and your first match.</p>
+  <div class="pitch">
+    <div class="st"><span class="n">Step 1</span><h3>You say hi</h3><p>Tap any button on this page. WhatsApp opens with the message typed for you.</p><p class="t">⏱ 10 seconds</p></div>
+    <div class="st"><span class="n">Step 2</span><h3>You add funds</h3><p>Pay by UPI or bank transfer, then share the payment screenshot in the chat.</p><p class="t">⏱ 1 minute</p></div>
+    <div class="st"><span class="n">Step 3</span><h3>We send your ID</h3><p>Username, password and login link arrive in the chat. Log in and play.</p><p class="t">⏱ 1 minute</p></div>
+  </div>
+</div></section>
+
+<section id="why" class="dark"><div class="wrap">
+  <h2>Simple on purpose.</h2>
+  <p class="sub">We removed everything that makes getting an ID annoying.</p>
+  <div class="grid">
+    <div class="box hl"><div class="e">⚡</div><h3>Minutes, not hours</h3><p>Someone is always online, so your ID and deposits never sit in a queue.</p></div>
+    <div class="box"><div class="e">🧑‍💻</div><h3>Real people</h3><p>Chat with a human in Hindi or English. No bots, no ticket numbers.</p></div>
+    <div class="box"><div class="e">💸</div><h3>Withdraw any time</h3><p>Ask in the same chat. We tell you the timing before we process it.</p></div>
+    <div class="box"><div class="e">📱</div><h3>Works on any phone</h3><p>Android, iPhone or laptop. Nothing to install.</p></div>
+    <div class="box"><div class="e">🔒</div><h3>Private</h3><p>Your details stay inside your chat with us.</p></div>
+    <div class="box"><div class="e">🎯</div><h3>Clear limits</h3><p>Minimums and maximums are told upfront. No surprises later.</p></div>
+  </div>
+</div></section>
+
+<section id="build"><div class="wrap">
+  <h2>Build your message.</h2>
+  <p class="sub">Pick what you want. We'll write the WhatsApp message for you.</p>
+  <div class="picker">
+    <div>
+      <p class="q">I want to play</p>
+      <div class="opts" data-k="game"><button class="on">Cricket</button><button>Football</button><button>Live Casino</button><button>Everything</button></div>
+      <p class="q">My first deposit</p>
+      <div class="opts" data-k="amt"><button>₹500</button><button class="on">₹1,000</button><button>₹2,000</button><button>₹5,000+</button></div>
+      <p class="q">I pay with</p>
+      <div class="opts" data-k="pay"><button class="on">UPI</button><button>Bank transfer</button></div>
+    </div>
+    <div class="prev"><small>Your message</small><p id="msg"></p><a class="btn" id="go" target="_blank" rel="noopener">Send on WhatsApp ➤</a></div>
+  </div>
+</div></section>
+
+<section id="faq" style="padding-top:0"><div class="wrap faq">
+  <div><h2>Quick answers.</h2><p class="sub">Anything else? Just ask us in the chat.</p></div>
+  <div>
+    <details open><summary>What is a cricket ID?</summary><p>Your personal username and password for an online cricket and games platform. We create it and send it to you on WhatsApp.</p></details>
+    <details><summary>How much do I need to start?</summary><p>The minimum first deposit is ₹500. You can add more whenever you like.</p></details>
+    <details><summary>How do I get my money out?</summary><p>Message us your withdrawal amount and UPI or bank details. We confirm the timing in the chat.</p></details>
+    <details><summary>Is this for everyone?</summary><p>No — only adults aged 18 and over, and only where online gaming is allowed. Please check the rules in your state.</p></details>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap"><div class="end">
+  <h2>Your over starts now.</h2>
+  <p>One message. About two minutes. We're online.</p>
+  <a class="btn" data-wa="Hi Stumpz, I want a Cricket ID">💬 Get my Cricket ID</a>
+</div></div></section>
+
+<footer><div class="wrap">18+ only. Playing involves financial risk and can be addictive. Play responsibly and only with money you can afford to lose. Check your local laws before you play. © <span id="y"></span> Stumpz.</div></footer>
+<div class="sticky"><a class="btn" data-wa="Hi Stumpz, I want a Cricket ID">💬 Get ID on WhatsApp — 2 min</a></div>
+
+<script>
+// ▼ Change this to your WhatsApp number (country code + number, no + or spaces)
+const WHATSAPP = "910000000000";
+const wa = t => "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(t);
+document.querySelectorAll("[data-wa]").forEach(a => { a.href = wa(a.dataset.wa); a.target = "_blank"; a.rel = "noopener"; });
+const pick = k => document.querySelector(`[data-k=${k}] .on`).textContent;
+function build(){
+  const t = `Hi Stumpz, I want a new ID for ${pick("game")}. First deposit ${pick("amt")}, paying by ${pick("pay")}.`;
+  document.getElementById("msg").textContent = t; document.getElementById("go").href = wa(t);
+}
+document.querySelectorAll(".opts").forEach(o => o.addEventListener("click", e => {
+  if (e.target.tagName !== "BUTTON") return;
+  o.querySelectorAll("button").forEach(b => b.classList.remove("on")); e.target.classList.add("on"); build();
+}));
+build();
+document.getElementById("y").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
