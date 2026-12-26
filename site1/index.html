@@ -4,236 +4,398 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PitchKing — Get Your Cricket ID on WhatsApp in 2 Minutes</title>
-<meta name="description" content="Get your online cricket ID on WhatsApp in minutes. One ID for IPL, World Cups, football and live games, with UPI payments and 24/7 support.">
+<meta name="description" content="Get your online cricket ID on WhatsApp in minutes. One ID for IPL, World Cups, football and live games, with UPI payments and 24/7 human support.">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 html,body{overflow-x:hidden;width:100%}
-:root{--bg:#fff;--subtle:#f5f5f7;--ink:#1d1d1f;--mut:#6e6e73;--blue:#0071e3;--line:#d2d2d7;--dmut:rgba(245,245,247,.65);--dline:rgba(255,255,255,.15)}
-body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;line-height:1.5}
+:root{--subtle:#f5f5f7;--ink:#1d1d1f;--mut:#6e6e73;--blue:#0071e3;--line:#d2d2d7;--dmut:rgba(245,245,247,.62);--dline:rgba(255,255,255,.14);--green:#30d158;--el:#111113}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Arial,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;line-height:1.5}
 a{color:inherit;text-decoration:none}
-section[id]{scroll-margin-top:88px}
-h1{font-size:clamp(40px,5.4vw,64px);font-weight:600;letter-spacing:-.02em;line-height:1.05}
-h2{font-size:clamp(28px,6vw,56px);font-weight:600;letter-spacing:-.015em;line-height:1.07;margin-bottom:24px}
-h4{font-size:17px;font-weight:600;margin-bottom:4px}
-.eyebrow{display:block;font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-bottom:16px;color:var(--blue)}
-.dark .eyebrow{color:rgba(255,255,255,.7)}
-.body-large{font-size:clamp(19px,2vw,21px);color:var(--mut);max-width:600px;margin:0 auto 32px}
-.dark .body-large{color:var(--dmut)}
-.center{text-align:center;margin-bottom:56px}
-.link-blue{color:var(--blue);font-size:17px}.link-blue:hover{text-decoration:underline}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:980px;font-size:17px;font-weight:500;transition:background-color .2s,transform .2s}
-.btn svg{transition:transform .2s}.btn:hover svg{transform:translateX(4px)}
-.btn--blue{background:var(--blue);color:#fff}.btn--blue:hover{background:#0077ed}
-.btn--light{background:#e8e6e1;color:#1d1d1f}.btn--light:hover{background:#fff}
-.btn--sm{padding:8px 14px;font-size:14px}
-.wrap{max-width:1200px;margin:0 auto;padding:80px 24px}
+button{font:inherit;border:0;background:none;cursor:pointer;color:inherit}
+section[id]{scroll-margin-top:80px}
+h1{font-size:clamp(42px,5vw,62px);font-weight:600;letter-spacing:-.03em;line-height:1.03}
+h2{font-size:clamp(30px,4.800vw,54px);font-weight:600;letter-spacing:-.025em;line-height:1.07}
+h3{font-size:21px;font-weight:600;letter-spacing:-.01em}
+.eyebrow{display:block;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px;color:var(--blue)}
+.dark .eyebrow{color:rgba(255,255,255,.6)}
+.lead{font-size:clamp(18px,2vw,21px);color:var(--mut);max-width:620px;margin-top:18px}
+.dark .lead{color:var(--dmut)}
+.head{margin-bottom:48px}.head.c{text-align:center}.head.c .lead{margin-left:auto;margin-right:auto}
+.wrap{max-width:1180px;margin:0 auto;padding:96px 24px}
 .dark{background:#000;color:#f5f5f7}
+.grey{background:var(--subtle)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px;border-radius:980px;font-size:17px;font-weight:500;transition:background-color .2s,transform .2s;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn svg{transition:transform .2s;flex:none}.btn:hover svg.ch{transform:translateX(4px)}
+.btn--blue{background:var(--blue);color:#fff}.btn--blue:hover{background:#0077ed}
+.btn--light{background:#f5f5f7;color:#1d1d1f}.btn--light:hover{background:#fff}
+.btn--wa{background:var(--green);color:#03210d;font-weight:600}.btn--wa:hover{background:#3ee06a}
+.btn--ghost{border:1px solid var(--dline);color:#fff}.btn--ghost:hover{background:rgba(255,255,255,.08)}
+.btn--sm{padding:8px 16px;font-size:14px}
+.btn--lg{padding:17px 30px;font-size:17px}
+.link{color:var(--blue);font-size:17px}.link:hover{text-decoration:underline}
 
 /* nav */
-.nav{position:fixed;top:0;left:0;width:100%;height:64px;z-index:1000;color:#fff;background:rgba(0,0,0,.8);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);transition:background-color .3s,color .3s;border-bottom:1px solid transparent}
-.nav.light{background:rgba(255,255,255,.8);color:var(--ink);border-color:var(--line)}
-.nav>div{max-width:1200px;margin:0 auto;height:100%;padding:0 24px;display:flex;align-items:center;gap:32px}
-.brand{font-size:19px;font-weight:600;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
-.brand i{width:10px;height:10px;border-radius:50%;background:#e0352b;box-shadow:inset -2px -2px 0 rgba(0,0,0,.25)}
-.nav nav{display:flex;gap:28px;margin-left:auto;font-size:13px;opacity:.85}
-.nav nav a:hover{opacity:.6}
+.nav{position:fixed;inset:0 0 auto 0;height:60px;z-index:1000;color:#fff;background:rgba(0,0,0,.72);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);transition:background-color .3s,color .3s;border-bottom:1px solid transparent}
+.nav.light{background:rgba(255,255,255,.8);color:var(--ink);border-color:rgba(0,0,0,.1)}
+.nav>div{max-width:1180px;margin:0 auto;height:100%;padding:0 24px;display:flex;align-items:center;gap:30px}
+.brand{font-size:19px;font-weight:600;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+.brand i{width:11px;height:11px;border-radius:50%;background:#e0352b;box-shadow:inset -2px -2px 0 rgba(0,0,0,.25)}
+.nav nav{display:flex;gap:26px;margin-left:auto;font-size:13px}
+.nav nav a{opacity:.8}.nav nav a:hover{opacity:1}
 
 /* hero */
-#hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;padding-top:100px}
-.hero__content{position:relative;z-index:2;width:100%;max-width:1200px;margin:0 auto;padding:40px 24px 80px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
-#hero .eyebrow{font-size:11px;letter-spacing:.12em;color:#a1a1a6;margin-bottom:20px}
-#hero h1{margin-bottom:24px}
-.sub{font-size:clamp(17px,1.8vw,19px);color:#a1a1a6;max-width:400px;line-height:1.4;margin-bottom:40px}
-.actions{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
-#hero .btn--light{padding:16px 28px;font-size:16px}
-.hlink{display:flex;align-items:center;gap:12px;font-size:16px;font-weight:500}
-.hlink span{width:36px;height:36px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.4);border-radius:50%;transition:transform .2s,border-color .2s}
-.hlink:hover span{transform:scale(1.08);border-color:#fff}
-.small{font-size:12px;color:#86868b;margin-top:28px}
-.visual{position:relative;display:grid;place-items:center;min-height:460px}
-.visual::before{content:"";position:absolute;width:520px;height:520px;max-width:100%;border-radius:50%;background:radial-gradient(circle,rgba(0,113,227,.35),transparent 65%);filter:blur(10px)}
-.device{position:relative;width:290px;border-radius:44px;background:linear-gradient(160deg,#3a3a3c,#0d0d0f);padding:10px;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 50px 100px rgba(0,0,0,.8);transform:rotate(-6deg)}
-.screen{border-radius:36px;background:#000;padding:44px 16px 22px;position:relative;border:1px solid rgba(255,255,255,.08)}
-.screen::before{content:"";position:absolute;top:12px;left:50%;transform:translateX(-50%);width:84px;height:22px;border-radius:20px;background:#1d1d1f}
-.idc{background:linear-gradient(135deg,#0a2540,#0071e3);border-radius:18px;padding:18px}
+#hero{position:relative;overflow:hidden;padding-top:60px;background:radial-gradient(900px 520px at 78% 38%,rgba(0,113,227,.3),transparent 62%),radial-gradient(500px 300px at 10% 100%,rgba(48,209,88,.1),transparent 70%),#000}
+.hero{max-width:1180px;margin:0 auto;padding:72px 24px 0;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.live{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--dline);background:rgba(255,255,255,.06);border-radius:980px;padding:7px 14px;font-size:13px;font-weight:500;color:#f5f5f7;margin-bottom:26px}
+.live b{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(48,209,88,.6);animation:pulse 1.800s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(48,209,88,0)}100%{box-shadow:0 0 0 0 rgba(48,209,88,0)}}
+h1 em{font-style:normal;background:linear-gradient(90deg,#5ac8fa,#30d158);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:clamp(18px,1.900vw,21px);color:#a1a1a6;max-width:480px;line-height:1.42;margin:24px 0 34px}
+.actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.stats{display:flex;gap:0;margin-top:44px;border-top:1px solid var(--dline);padding-top:26px;max-width:520px}
+.stats div{flex:1;padding-right:16px}.stats div+div{border-left:1px solid var(--dline);padding-left:22px}
+.stats b{display:block;font-size:28px;font-weight:600;letter-spacing:-.02em}
+.stats span{font-size:13px;color:#86868b}
+.visual{position:relative;display:flex;justify-content:center;align-items:flex-end;align-self:end}
+.device{position:relative;width:310px;border-radius:48px 48px 0 0;background:linear-gradient(160deg,#48484a,#161618);padding:11px 11px 0;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 -20px 120px rgba(0,113,227,.25)}
+.screen{border-radius:38px 38px 0 0;background:#0b0b0d;padding:46px 14px 26px;position:relative}
+.screen::before{content:"";position:absolute;top:13px;left:50%;transform:translateX(-50%);width:88px;height:24px;border-radius:20px;background:#000}
+.app{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#86868b;margin:0 4px 12px}
+.app b{color:#f5f5f7;font-size:15px}
+.idc{background:linear-gradient(135deg,#0a2540,#0071e3 80%);border-radius:18px;padding:16px 18px}
 .idc small{font-size:10px;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
-.idc b{display:block;font-size:21px;letter-spacing:.04em;margin:4px 0 14px}
+.idc b{display:block;font-size:21px;letter-spacing:.05em;margin:3px 0 12px}
 .idc p{display:flex;justify-content:space-between;font-size:11px;opacity:.9}
-.row{background:#1d1d1f;border-radius:14px;padding:12px 14px;margin-top:10px;font-size:13px;display:flex;justify-content:space-between;color:#f5f5f7}
-.row b{color:#30d158;font-weight:500}
+.bal{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.bal div{background:#1c1c1e;border-radius:14px;padding:11px 13px}
+.bal small{font-size:10px;color:#86868b;display:block}.bal b{font-size:16px}
+.row{background:#1c1c1e;border-radius:14px;padding:11px 13px;margin-top:8px;font-size:13px;display:flex;justify-content:space-between;color:#f5f5f7}
+.row b{color:var(--green);font-weight:500}
+.float{position:absolute;background:rgba(28,28,30,.9);backdrop-filter:blur(12px);border:1px solid var(--dline);border-radius:14px;padding:10px 14px;font-size:13px;display:flex;align-items:center;gap:9px;box-shadow:0 12px 30px rgba(0,0,0,.5);animation:bob 5s ease-in-out infinite}
+.float i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--green);color:#03210d;display:grid;place-items:center;font-weight:700;font-size:13px}
+.float small{display:block;color:#86868b;font-size:11px}
+.f1{left:calc(50% - 320px);top:90px}.f2{right:calc(50% - 285px);top:250px;animation-delay:-2.500s}
+@keyframes bob{50%{transform:translateY(-8px)}}
 
-/* feature strip */
+/* marquee */
+.mq{border-top:1px solid var(--dline);overflow:hidden;white-space:nowrap;padding:16px 0;font-size:14px;color:#a1a1a6;position:relative;z-index:3;background:#000}
+.mq div{display:inline-block;animation:mq 34s linear infinite}
+.mq span{margin:0 20px}.mq span::after{content:"•";margin-left:40px;color:#48484a}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* strip */
 .strip{display:grid;grid-template-columns:repeat(6,1fr);gap:24px;text-align:center}
-.strip svg{width:38px;height:38px;margin-bottom:12px;stroke:var(--ink);fill:none;stroke-width:1;stroke-linecap:round;stroke-linejoin:round}
-.strip h4{font-size:12px;margin-bottom:2px}.strip p{font-size:11px;color:var(--mut)}
+.strip svg,.ic{width:36px;height:36px;stroke:currentColor;fill:none;stroke-width:1.200;stroke-linecap:round;stroke-linejoin:round}
+.strip svg{margin-bottom:10px}
+.strip h4{font-size:14px;font-weight:600}.strip p{font-size:12px;color:var(--mut)}
 
-/* overview split */
+/* overview */
 .split{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
-.split .body-large{margin:0 0 16px;max-width:none}
-.list{background:var(--subtle);border-radius:24px;padding:16px 36px;list-style:none}
-.list li{padding:20px 0;border-bottom:1px solid var(--line);font-size:17px;display:flex;gap:14px;align-items:center}
+.split p.t{font-size:19px;color:var(--mut);margin-top:18px}
+.split .link{display:inline-block;margin-top:24px}
+.list{background:var(--subtle);border-radius:28px;padding:14px 34px;list-style:none}
+.list li{padding:20px 0;border-bottom:1px solid var(--line);font-size:17px;display:flex;gap:14px;align-items:flex-start}
 .list li:last-child{border:0}
-.list li::before{content:"";flex:none;width:22px;height:22px;border-radius:50%;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/13px no-repeat}
+.list li::before{content:"";flex:none;width:22px;height:22px;margin-top:2px;border-radius:50%;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/13px no-repeat}
+.list small{display:block;color:var(--mut);font-size:14px}
 
-/* card grid */
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;text-align:center}
-.tile{margin-bottom:16px;border-radius:16px;aspect-ratio:1/1;display:grid;place-items:center;background:var(--subtle);border:1px solid rgba(0,0,0,.05);box-shadow:0 8px 24px rgba(0,0,0,.04);font-size:64px;transition:transform .4s cubic-bezier(.22,1,.36,1)}
-.grid>div:hover .tile{transform:scale(1.03)}
-.tile.num{font-size:96px;font-weight:600;letter-spacing:-.04em;background:linear-gradient(160deg,#fff,#e8e8ed);color:var(--ink)}
-.dark .tile{background:#1d1d1f;border-color:rgba(255,255,255,.1);box-shadow:0 8px 24px rgba(0,0,0,.4)}
-.grid h4{font-size:19px}.grid p{font-size:14px;color:var(--mut);max-width:240px;margin:0 auto}
-.dark .grid p{color:var(--dmut)}
-.grid.x8{row-gap:40px}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s}
+.step{background:#fff;border-radius:24px;padding:28px 24px 26px;position:relative;counter-increment:s;box-shadow:0 2px 14px rgba(0,0,0,.04)}
+.step::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;font-weight:600;font-size:17px;margin-bottom:22px}
+.step:last-child::before{background:var(--blue)}
+.step h3{margin-bottom:6px}.step p{color:var(--mut);font-size:15px}
+.step .tm{display:inline-block;margin-top:16px;font-size:12px;font-weight:600;background:var(--subtle);border-radius:980px;padding:5px 12px;color:var(--ink)}
+.after{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:36px;font-size:15px;color:var(--mut)}
 
-/* split cards */
-.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-.card{background:var(--subtle);border-radius:24px;padding:48px;display:flex;flex-direction:column;gap:32px}
-.card h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:12px}
-.card .body-large{margin:0;font-size:17px}
-.tags{display:flex;flex-wrap:wrap;gap:10px}
-.tags span{background:#fff;border-radius:980px;padding:10px 18px;font-size:15px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+/* builder */
+.build{background:#000;color:#fff;border-radius:32px;padding:52px;display:grid;grid-template-columns:1.100fr .9fr;gap:48px;align-items:center}
+.build h2{font-size:clamp(28px,3.600vw,40px)}
+.build .lead{font-size:17px;color:var(--dmut);margin:12px 0 30px}
+.q{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:#86868b;margin:20px 0 10px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{padding:10px 18px;border-radius:980px;background:#1c1c1e;border:1px solid transparent;font-size:15px;transition:.15s}
+.opts button:hover{border-color:#48484a}
+.opts button.on{background:#fff;color:#000}
+.prev{background:#1c1c1e;border-radius:24px;padding:26px}
+.prev small{font-size:12px;color:#86868b;font-weight:600;text-transform:uppercase;letter-spacing:.08em}
+.prev p{background:#0b5c2a;border-radius:16px 16px 4px 16px;padding:14px 16px;margin:12px 0 20px;font-size:16px;line-height:1.4}
+.prev .btn{width:100%}
+.prev em{display:block;font-style:normal;font-size:12px;color:#86868b;text-align:center;margin-top:12px}
+
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.b{border-radius:28px;padding:32px;background:var(--subtle);display:flex;flex-direction:column;justify-content:flex-end;min-height:230px;grid-column:span 2}
+.b.w3{grid-column:span 3}.b.w4{grid-column:span 4}
+.b .big{font-size:clamp(44px,5vw,64px);font-weight:600;letter-spacing:-.04em;line-height:1;margin-bottom:10px}
+.b h3{margin-bottom:4px}.b p{color:var(--mut);font-size:15px;max-width:420px}
+.b.k{background:#000;color:#fff}.b.k p{color:var(--dmut)}
+.b.bl{background:linear-gradient(135deg,#0071e3,#42a1ff);color:#fff}.b.bl p{color:#e3f0ff}
+.b.gr{background:linear-gradient(135deg,#0c8a4b,#30d158);color:#fff}.b.gr p{color:#e2f8ec}
+.b .ic{margin-bottom:auto}
+.grad{background:linear-gradient(90deg,#5ac8fa,#30d158);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* tournaments */
+.tg{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.t{background:var(--el);border:1px solid var(--dline);border-radius:22px;padding:22px;transition:transform .3s,border-color .3s}
+.t:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.3)}
+.t span{font-size:30px;display:block;margin-bottom:14px}
+.t h3{font-size:19px;margin-bottom:4px}.t p{font-size:14px;color:var(--dmut)}
+.t em{display:inline-block;font-style:normal;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#86868b;margin-top:14px}
+
+/* cards */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.card{background:var(--subtle);border-radius:28px;padding:44px;display:flex;flex-direction:column;gap:28px}
+.card h2{font-size:clamp(28px,3.400vw,40px)}
+.card p.t{color:var(--mut);font-size:17px;margin-top:10px}
+.tags{display:flex;flex-wrap:wrap;gap:9px}
+.tags span{background:#fff;border-radius:980px;padding:9px 17px;font-size:15px;box-shadow:0 1px 6px rgba(0,0,0,.05)}
+
+/* glossary */
+.gl{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line)}
+.gl div{padding:26px 26px 26px 0;border-bottom:1px solid var(--line)}
+.gl dt{font-size:19px;font-weight:600;margin-bottom:4px}
+.gl dd{color:var(--mut);font-size:15px}
+
+/* payments */
+.pay{background:#fff;border-radius:28px;padding:40px}
+.pay h3{font-size:26px;letter-spacing:-.02em}
+.pay ol{list-style:none;counter-reset:p;margin-top:22px}
+.pay li{counter-increment:p;display:flex;gap:14px;padding:14px 0;border-top:1px solid #e8e8ed;font-size:16px}
+.pay li::before{content:counter(p);flex:none;width:26px;height:26px;border-radius:50%;background:var(--subtle);display:grid;place-items:center;font-size:13px;font-weight:600}
+.pay .tm{font-size:13px;color:var(--mut);margin-top:18px}
+.methods{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:28px}
+.methods span{background:#fff;border-radius:980px;padding:10px 20px;font-size:15px;font-weight:500}
 
 /* compare */
-.cmp{display:flex;justify-content:center;margin-top:48px}
+.cmp{display:flex;justify-content:center}
 .col{flex:1;max-width:360px;text-align:center}
 .col:not(:last-child){border-right:1px solid var(--line);padding-right:24px}
 .col:not(:first-child){padding-left:24px}
-.col h4{font-size:20px;margin-bottom:16px;min-height:28px}
-.col div{font-size:14px;color:var(--mut);padding:16px 0;border-top:1px solid var(--line);min-height:62px;display:flex;align-items:center;justify-content:center}
+.col h4{font-size:20px;font-weight:600;margin-bottom:16px;min-height:28px}
+.col div{font-size:15px;color:var(--mut);padding:16px 0;border-top:1px solid var(--line);min-height:62px;display:flex;align-items:center;justify-content:center}
 .col.lab{max-width:200px;text-align:left}.col.lab div{justify-content:flex-start;font-weight:600;color:var(--ink)}
-.col.us div{color:var(--ink);font-size:16px}.col.us h4{color:var(--blue)}
+.col.us div{color:var(--ink);font-size:16px;font-weight:500}.col.us h4{color:var(--blue)}
 
-/* pricing card */
-.pcard{background:#000;color:#fff;border-radius:24px;padding:48px}
-.pcard h2{font-size:24px;margin:8px 0 0}
-.pcard .eyebrow{color:#86868b;margin:0}
-.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}
-.tier{display:flex;flex-direction:column;align-items:center;gap:4px;padding:32px 16px;background:#1d1d1f;border-radius:16px;text-align:center}
-.tier strong{font-size:13px;font-weight:600;margin-bottom:4px}
-.tier .price{font-size:24px;font-weight:600}
-.tier .fin{font-size:12px;color:#86868b;margin-bottom:16px}
-.offer{background:var(--subtle);border-radius:24px;padding:40px 48px;display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:24px}
-.offer h2{font-size:24px;margin:0 0 6px}.offer p{color:var(--mut);max-width:560px}
+/* safe */
+.safe{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.s{border:1px solid var(--dline);border-radius:22px;padding:26px;background:var(--el)}
+.s .ic{color:#f5f5f7;margin-bottom:18px}
+.s h3{font-size:19px;margin-bottom:6px}.s p{font-size:14px;color:var(--dmut)}
 
 /* faq */
-.faq{max-width:820px;margin:0 auto}
+.fq{display:grid;grid-template-columns:.8fr 1.200fr;gap:64px;align-items:start}
+.fq aside{position:sticky;top:100px}
+.fq aside .btn{margin-top:26px}
 details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}
 summary{list-style:none;cursor:pointer;padding:22px 0;font-size:19px;font-weight:600;display:flex;justify-content:space-between;gap:16px}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"+";font-weight:300;font-size:26px;line-height:1;color:var(--mut);transition:transform .2s}
 details[open] summary::after{transform:rotate(45deg)}
-details p{padding:0 0 22px;color:var(--mut);font-size:17px;max-width:680px}
+details p{padding:0 0 22px;color:var(--mut);font-size:17px;max-width:640px}
 
-.final{text-align:center}.final .wrap{padding:110px 24px}
-footer{background:#000;color:#86868b;font-size:12px;border-top:1px solid var(--dline)}
-footer .wrap{padding:32px 24px 110px;display:flex;gap:16px;align-items:flex-start}
-.age{flex:none;border:1.5px solid #86868b;border-radius:50%;width:40px;height:40px;display:grid;place-items:center;font-weight:600;color:#f5f5f7}
-.sticky{display:none;position:fixed;left:0;right:0;bottom:0;z-index:900;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.85);backdrop-filter:blur(20px);border-top:1px solid var(--line)}
-.sticky .btn{width:100%;justify-content:center}
+.final{text-align:center;background:radial-gradient(700px 320px at 50% 100%,rgba(0,113,227,.35),transparent 70%),#000}
+.final .wrap{padding:120px 24px}
+.final .lead{margin:18px auto 34px}
+.final .actions{justify-content:center}
+footer{background:#000;color:#86868b;font-size:13px;border-top:1px solid var(--dline)}
+footer .wrap{padding:44px 24px 120px}
+.fcols{display:grid;grid-template-columns:1.600fr 1fr 1fr 1fr;gap:32px;padding-bottom:30px;border-bottom:1px solid var(--dline)}
+.fcols h5{color:#f5f5f7;font-size:13px;margin-bottom:12px;font-weight:600}
+.fcols a{display:block;padding:4px 0}.fcols a:hover{color:#f5f5f7}
+.fcols .brand{color:#fff;margin-bottom:12px}
+.legal{display:flex;gap:16px;align-items:flex-start;padding-top:24px;font-size:12px}
+.age{flex:none;border:1.500px solid #86868b;border-radius:50%;width:40px;height:40px;display:grid;place-items:center;font-weight:600;color:#f5f5f7}
+.sticky{display:none;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:900;padding:8px;background:rgba(22,22,24,.82);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border:1px solid var(--dline);border-radius:980px;box-shadow:0 12px 40px rgba(0,0,0,.35);align-items:center;gap:10px;transform:translateY(140%);transition:transform .4s cubic-bezier(.22,1,.36,1)}
+.sticky.show{transform:none}
+.sticky span{color:#fff;font-size:13px;padding-left:14px;line-height:1.200;flex:1}.sticky span small{display:block;color:#a1a1a6;font-size:11px}
+.sticky .btn{padding:12px 20px;font-size:15px}
 
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1)}
 .reveal.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.mq div,.float,.live b{animation:none}}
 
-@media(max-width:1024px){.strip{grid-template-columns:repeat(3,1fr);gap:48px 24px}}
+@media(max-width:1024px){.strip{grid-template-columns:repeat(3,1fr);gap:40px 24px}.tg,.safe{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}}
 @media(max-width:860px){
  .nav nav{display:none}.nav .btn{margin-left:auto}
- .wrap{padding:56px 24px}
- #hero{min-height:0;padding-top:64px}.hero__content{grid-template-columns:1fr;padding:48px 24px 56px}
- .visual{min-height:380px}.device{width:250px}
- .split,.two{grid-template-columns:1fr;gap:32px}.two{gap:16px}
- .grid{grid-template-columns:1fr 1fr}.tile{font-size:48px}.tile.num{font-size:72px}
- .card,.pcard{padding:32px 24px}.tiers{grid-template-columns:1fr}
- .offer{flex-direction:column;align-items:flex-start;padding:32px 24px}
- .col.lab{display:none}.col div::before{content:attr(data-l);font-weight:600;color:var(--ink);font-size:11px;text-transform:uppercase;letter-spacing:.05em}
- .col div{font-size:13px;flex-direction:column;gap:2px;min-height:86px}.col.us div{font-size:14px}
- .sticky{display:block}.center{margin-bottom:40px}.final .wrap{padding:72px 24px}
+ .wrap{padding:64px 20px}.head{margin-bottom:34px}
+ .hero{grid-template-columns:1fr;padding:44px 20px 0;gap:44px}
+ .stats{margin-top:34px}.stats b{font-size:23px}.stats div+div{padding-left:16px}
+ .actions .btn{flex:1 1 auto}
+ .device{width:280px}.float{display:none}
+ .split,.two,.build,.fq{grid-template-columns:1fr;gap:32px}.two{gap:16px}
+ .fq aside{position:static}
+ .steps{grid-template-columns:1fr;gap:12px}
+ .step{display:grid;grid-template-columns:40px 1fr;column-gap:16px;padding:22px 20px}
+ .step::before{margin:0;grid-row:span 3}.step .tm{justify-self:start;margin-top:10px}
+ .build{padding:32px 22px;border-radius:28px}.card,.pay{padding:30px 24px}
+ .bento{grid-template-columns:1fr 1fr;gap:12px}.b,.b.w3,.b.w4{grid-column:span 2;min-height:0;padding:26px}.b.h{grid-column:span 1}
+ .b .ic{margin-bottom:22px}
+ .tg{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 8px;scrollbar-width:none}.tg::-webkit-scrollbar{display:none}
+ .t{flex:0 0 68%;scroll-snap-align:center}
+ .safe{grid-template-columns:1fr 1fr;gap:10px}.s{padding:20px}
+ .gl{grid-template-columns:1fr}.gl div{padding:20px 0}
+ .col.lab{display:none}.col div::before{content:attr(data-l);font-weight:600;color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+ .col div{font-size:13px;flex-direction:column;gap:2px;min-height:88px}.col.us div{font-size:14px}
+ .col:not(:last-child){padding-right:14px}.col:not(:first-child){padding-left:14px}
+ .fcols{grid-template-columns:1fr 1fr}.fcols>div:first-child{grid-column:span 2}
+ .sticky{display:flex}.final .wrap{padding:84px 20px}
 }
 </style>
 </head>
 <body>
 <header class="nav" id="nav"><div>
   <a class="brand" href="#"><i></i>PitchKing</a>
-  <nav><a href="#overview">Overview</a><a href="#how">How it works</a><a href="#tournaments">Tournaments</a><a href="#compare">Compare</a><a href="#start">Get ID</a><a href="#faq">FAQ</a></nav>
+  <nav><a href="#overview">What it is</a><a href="#how">How it works</a><a href="#why">Why us</a><a href="#tournaments">Tournaments</a><a href="#payments">Payments</a><a href="#faq">FAQ</a></nav>
   <a class="btn btn--blue btn--sm" data-wa="Hi, I want a new Cricket ID">Get ID</a>
 </div></header>
 
 <main>
 <section id="hero" class="dark">
-  <div class="hero__content reveal">
-    <div>
-      <span class="eyebrow">Cricket ID · On WhatsApp · 24/7</span>
-      <h1>Cricket ID.<br>One message.<br>You're in.</h1>
-      <p class="sub">Message us on WhatsApp, add funds by UPI and get your ID in about 2 minutes. No forms. No waiting.</p>
+  <div class="hero">
+    <div class="reveal">
+      <span class="live"><b></b>Support is online now</span>
+      <h1>Your cricket ID.<br><em>Ready in 2 minutes.</em></h1>
+      <p class="sub">Send one WhatsApp message, pay by UPI, and get your login. No sign-up forms, no app to install, no waiting around before the toss.</p>
       <div class="actions">
-        <a class="btn btn--light" data-wa="Hi, I want a new Cricket ID">Get My ID <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></a>
-        <a class="hlink" href="#how">See how it works <span><svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></a>
+        <a class="btn btn--wa btn--lg" data-wa="Hi, I want a new Cricket ID"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2Zm-4 8.500a1.300 1.300 0 1 1 0 2.600 1.300 1.300 0 0 1 0-2.600Zm4 0a1.300 1.300 0 1 1 0 2.600 1.300 1.300 0 0 1 0-2.600Zm4 0a1.300 1.300 0 1 1 0 2.600 1.300 1.300 0 0 1 0-2.600Z"/></svg>Get ID on WhatsApp</a>
+        <a class="btn btn--ghost btn--lg" href="#how">See how it works</a>
       </div>
-      <p class="small">18+ only · UPI accepted · Real human support</p>
+      <div class="stats">
+        <div><b>2 min</b><span>to get your ID</span></div>
+        <div><b>₹500</b><span>minimum deposit</span></div>
+        <div><b>24/7</b><span>human support</span></div>
+      </div>
     </div>
-    <div class="visual"><div class="device"><div class="screen">
-      <div class="idc"><small>Your Cricket ID</small><b>PITCH•••27</b><p><span>Status: Active</span><span>Ready to play</span></p></div>
-      <div class="row"><span>ID created</span><b>✓ Done</b></div>
-      <div class="row"><span>Deposit added</span><b>✓ Done</b></div>
-      <div class="row"><span>Support</span><b>Online</b></div>
-    </div></div></div>
+    <div class="visual reveal">
+      <div class="device"><div class="screen">
+        <div class="app"><b>PitchKing</b><span>● Active</span></div>
+        <div class="idc"><small>Your Cricket ID</small><b>PITCH•••27</b><p><span>One ID · all games</span><span>Ready to play</span></p></div>
+        <div class="bal"><div><small>Balance</small><b>₹1,000</b></div><div><small>Withdraw</small><b>Any time</b></div></div>
+        <div class="row"><span>ID created</span><b>✓ Done</b></div>
+        <div class="row"><span>Deposit added</span><b>✓ Done</b></div>
+        <div class="row"><span>Support</span><b>Online</b></div>
+      </div></div>
+      <div class="float f1"><i>✓</i><div>ID ready<small>sent on WhatsApp</small></div></div>
+      <div class="float f2"><i>₹</i><div>UPI received<small>balance updated</small></div></div>
+    </div>
   </div>
+  <div class="mq"><div>
+    <span>IPL</span><span>T20 World Cup</span><span>ODI World Cup</span><span>WPL</span><span>Big Bash</span><span>The Ashes</span><span>Football</span><span>Tennis</span><span>Teen Patti</span><span>Live Casino</span>
+    <span>IPL</span><span>T20 World Cup</span><span>ODI World Cup</span><span>WPL</span><span>Big Bash</span><span>The Ashes</span><span>Football</span><span>Tennis</span><span>Teen Patti</span><span>Live Casino</span>
+  </div></div>
 </section>
 
-<section id="features"><div class="wrap" style="padding-top:64px;padding-bottom:24px"><div class="strip">
-  <div class="reveal"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h4>2 minutes</h4><p>To get your ID</p></div>
-  <div class="reveal"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><h4>24/7 support</h4><p>On WhatsApp</p></div>
-  <div class="reveal"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg><h4>UPI payments</h4><p>In and out</p></div>
-  <div class="reveal"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg><h4>Any phone</h4><p>Android & iPhone</p></div>
+<section id="features"><div class="wrap" style="padding-top:60px;padding-bottom:20px"><div class="strip">
+  <div class="reveal"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h4>2 minutes</h4><p>From hello to login</p></div>
+  <div class="reveal"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><h4>24/7 support</h4><p>A person, on WhatsApp</p></div>
+  <div class="reveal"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg><h4>UPI payments</h4><p>Deposit and withdraw</p></div>
+  <div class="reveal"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg><h4>Any device</h4><p>Phone or laptop</p></div>
   <div class="reveal"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><h4>Private</h4><p>Details stay with you</p></div>
-  <div class="reveal"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M6 6c3 3 3 9 0 12M18 6c-3 3-3 9 0 12"/></svg><h4>One ID</h4><p>Sports & live games</p></div>
+  <div class="reveal"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M6 6c3 3 3 9 0 12M18 6c-3 3-3 9 0 12"/></svg><h4>One ID</h4><p>Sports and live games</p></div>
 </div></div></section>
 
-<section id="overview"><div class="wrap split reveal">
-  <div>
-    <span class="eyebrow">Overview</span>
-    <h2>What is a<br>cricket ID?</h2>
-    <p class="body-large">A cricket ID is your personal account for playing on live cricket matches. It holds your balance, your bets and your history in one place.</p>
-    <p class="body-large">The same ID also works for football, tennis and live casino games, on your phone or your laptop.</p>
-    <a class="link-blue" data-wa="Hi, I want a new Cricket ID">Get your ID ›</a>
+<section id="overview"><div class="wrap split">
+  <div class="reveal">
+    <span class="eyebrow">What it is</span>
+    <h2>A cricket ID is your account for live matches.</h2>
+    <p class="t">It's a username and password for an online cricket and games platform. Your balance, your bets and your history all sit inside it.</p>
+    <p class="t">Normally you'd fill in a long form to get one. With us you send a WhatsApp message, and a real person sets it up while you wait.</p>
+    <a class="link" data-wa="Hi, I want a new Cricket ID">Get your ID ›</a>
   </div>
-  <ul class="list"><li>Play live on IPL, T20, ODI, Test and WPL matches</li><li>See live odds and session markets</li><li>Deposit and withdraw by UPI</li><li>One balance for sports and casino games</li></ul>
+  <ul class="list reveal">
+    <li><div>Play on live cricket<small>IPL, T20, ODI, Tests and the WPL</small></div></li>
+    <li><div>See live odds and sessions<small>Prices update ball by ball</small></div></li>
+    <li><div>Move money by UPI<small>Deposit and withdraw in the same chat</small></div></li>
+    <li><div>One balance for everything<small>Cricket, football, tennis and casino games</small></div></li>
+  </ul>
 </div></section>
 
-<section id="how"><div class="wrap">
-  <div class="center reveal"><span class="eyebrow">How it works</span><h2>Four steps.<br>One WhatsApp chat.</h2><p class="body-large">Everything happens in a single conversation with a real person.</p></div>
-  <div class="grid">
-    <div class="reveal"><div class="tile num">1</div><h4>Message us</h4><p>Tap the button. Your message is already typed.</p></div>
-    <div class="reveal"><div class="tile num">2</div><h4>Share your name</h4><p>Name and number. No documents.</p></div>
-    <div class="reveal"><div class="tile num">3</div><h4>Add funds</h4><p>Pay by UPI and send the screenshot.</p></div>
-    <div class="reveal"><div class="tile num">4</div><h4>Start playing</h4><p>Get your login and pick a match.</p></div>
+<section id="how" class="grey"><div class="wrap">
+  <div class="head c reveal"><span class="eyebrow">How it works</span><h2>Four steps. One chat.</h2><p class="lead">Everything happens in a single WhatsApp conversation. Most people are done in about two minutes.</p></div>
+  <div class="steps">
+    <div class="step reveal"><h3>Message us</h3><p>Tap any green button. WhatsApp opens with your message already typed.</p><span class="tm">10 seconds</span></div>
+    <div class="step reveal"><h3>Share your name</h3><p>Just your name and number. No documents and no forms.</p><span class="tm">20 seconds</span></div>
+    <div class="step reveal"><h3>Add funds</h3><p>Pay by UPI or bank transfer, then send the screenshot in the chat.</p><span class="tm">1 minute</span></div>
+    <div class="step reveal"><h3>Start playing</h3><p>We send your username, password and login link. Pick a match.</p><span class="tm">You're in</span></div>
+  </div>
+  <div class="after reveal"><span>Stuck on a step? We'll walk you through it.</span><a class="btn btn--blue" data-wa="Hi, I want a new Cricket ID">Start now</a></div>
+</div></section>
+
+<section id="start"><div class="wrap">
+  <div class="build reveal">
+    <div>
+      <span class="eyebrow" style="color:#86868b">Get started</span>
+      <h2>Build your message in three taps.</h2>
+      <p class="lead">Tell us what you want and we'll write the WhatsApp message for you.</p>
+      <p class="q" style="margin-top:0">I want to play</p>
+      <div class="opts" data-k="game"><button class="on">Cricket</button><button>Football</button><button>Live casino</button><button>Everything</button></div>
+      <p class="q">My first deposit</p>
+      <div class="opts" data-k="amt"><button>₹500</button><button class="on">₹1,000</button><button>₹2,000</button><button>₹5,000+</button></div>
+      <p class="q">I'll pay by</p>
+      <div class="opts" data-k="pay"><button class="on">UPI</button><button>Bank transfer</button></div>
+    </div>
+    <div class="prev"><small>Your message</small><p id="msg"></p><a class="btn btn--wa" id="go" target="_blank" rel="noopener">Send on WhatsApp</a><em>Nothing is sent until you press send in WhatsApp.</em></div>
+  </div>
+</div></section>
+
+<section id="why"><div class="wrap" style="padding-top:0">
+  <div class="head reveal"><span class="eyebrow">Why PitchKing</span><h2>Built around the things<br>players actually ask for.</h2></div>
+  <div class="bento">
+    <div class="b k w4 reveal"><div class="big"><span class="grad">2 minutes.</span></div><h3>From first message to first match.</h3><p>Someone is online around the clock, so your ID and your deposits never sit in a queue.</p></div>
+    <div class="b bl reveal"><div class="big">24/7</div><h3>Always a human.</h3><p>Hindi or English, day or night.</p></div>
+    <div class="b gr reveal"><div class="big">₹</div><h3>Easy money in and out.</h3><p>UPI, wallets or bank transfer.</p></div>
+    <div class="b h reveal"><svg class="ic" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><h3>Private by default.</h3><p>Your details stay in your chat.</p></div>
+    <div class="b h reveal"><svg class="ic" viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M21 19H3"/></svg><h3>Limits told upfront.</h3><p>No surprises after you deposit.</p></div>
   </div>
 </div></section>
 
 <section id="tournaments" class="dark"><div class="wrap">
-  <div class="center reveal"><span class="eyebrow">All year round</span><h2>Every big tournament.<br>One ID.</h2><p class="body-large">From the IPL to the Ashes, your ID is ready for the next match.</p></div>
-  <div class="grid x8">
-    <div class="reveal"><div class="tile">🏆</div><h4>IPL</h4><p>Match, toss, session and player markets.</p></div>
-    <div class="reveal"><div class="tile">🌍</div><h4>T20 World Cup</h4><p>Every match plus the outright winner.</p></div>
-    <div class="reveal"><div class="tile">🏏</div><h4>ODI World Cup</h4><p>Match result, sessions and top batter.</p></div>
-    <div class="reveal"><div class="tile">👩</div><h4>WPL</h4><p>Full markets for the women's league.</p></div>
-    <div class="reveal"><div class="tile">🇦🇺</div><h4>Big Bash</h4><p>Live match and session markets.</p></div>
-    <div class="reveal"><div class="tile">🔥</div><h4>The Ashes</h4><p>Session runs and series winner.</p></div>
-    <div class="reveal"><div class="tile">🏟️</div><h4>Ranji Trophy</h4><p>Domestic first-class cricket.</p></div>
-    <div class="reveal"><div class="tile">⚽</div><h4>Football & tennis</h4><p>Leagues, cups and Grand Slams.</p></div>
+  <div class="head reveal"><span class="eyebrow">All year round</span><h2>Every big tournament.<br>One ID.</h2><p class="lead">Your ID doesn't expire with the season. Use it from the first ball of the IPL to the last day of the Ashes.</p></div>
+  <div class="tg">
+    <div class="t reveal"><span>🏆</span><h3>IPL</h3><p>Match, toss, session and player markets on every game.</p><em>T20 · India</em></div>
+    <div class="t reveal"><span>🌍</span><h3>T20 World Cup</h3><p>Every match, plus the outright tournament winner.</p><em>T20 · International</em></div>
+    <div class="t reveal"><span>🏏</span><h3>ODI World Cup</h3><p>Match result, sessions and top batter.</p><em>ODI · International</em></div>
+    <div class="t reveal"><span>👩</span><h3>WPL</h3><p>Full markets for the women's league.</p><em>T20 · India</em></div>
+    <div class="t reveal"><span>🇦🇺</span><h3>Big Bash</h3><p>Live match and session markets all season.</p><em>T20 · Australia</em></div>
+    <div class="t reveal"><span>🔥</span><h3>The Ashes</h3><p>Session runs, day results and the series winner.</p><em>Test · Series</em></div>
+    <div class="t reveal"><span>🏟️</span><h3>Ranji Trophy</h3><p>Domestic first-class cricket across India.</p><em>First-class · India</em></div>
+    <div class="t reveal"><span>⚽</span><h3>Football & tennis</h3><p>Top leagues, cups and all four Grand Slams.</p><em>Other sports</em></div>
   </div>
 </div></section>
 
 <section id="markets"><div class="wrap two">
-  <div class="card reveal"><div><span class="eyebrow">Markets</span><h2>More than<br>match winner.</h2><p class="body-large">Big matches come with many ways to play, ball by ball.</p></div>
+  <div class="card reveal"><div><span class="eyebrow">Markets</span><h2>More than<br>match winner.</h2><p class="t">A big match gives you many ways to play, from the toss to the final over.</p></div>
     <div class="tags"><span>Match winner</span><span>Top batter</span><span>Top bowler</span><span>Total runs</span><span>Session / fancy</span><span>Powerplay runs</span><span>Fall of next wicket</span><span>Player of the match</span><span>Series winner</span></div></div>
-  <div class="card reveal"><div><span class="eyebrow">Live games</span><h2>More than<br>cricket.</h2><p class="body-large">The same ID and balance work for live casino and card games.</p></div>
+  <div class="card reveal"><div><span class="eyebrow">Live games</span><h2>More than<br>cricket.</h2><p class="t">No match on tonight? The same ID and balance work for live tables and card games.</p></div>
     <div class="tags"><span>Teen Patti</span><span>Andar Bahar</span><span>Dragon Tiger</span><span>Roulette</span><span>Baccarat</span><span>Blackjack</span><span>Slots</span></div></div>
 </div></section>
 
+<section id="terms"><div class="wrap" style="padding-top:0">
+  <div class="head reveal"><span class="eyebrow">New to this?</span><h2>Six words worth knowing.</h2><p class="lead">You'll see these as soon as you log in. Here's what they mean in plain language.</p></div>
+  <dl class="gl reveal">
+    <div><dt>Odds</dt><dd>The price on an outcome. It decides how much you get back if you're right.</dd></div>
+    <div><dt>Stake</dt><dd>The amount you put on a single bet.</dd></div>
+    <div><dt>Back</dt><dd>Betting that something will happen, like a team winning.</dd></div>
+    <div><dt>Lay</dt><dd>Betting that something will not happen. Available on exchange-style platforms.</dd></div>
+    <div><dt>Session / fancy</dt><dd>Bets on runs scored in a set number of overs, not on the match result.</dd></div>
+    <div><dt>Settlement</dt><dd>When the result is confirmed and your balance updates.</dd></div>
+  </dl>
+</div></section>
+
+<section id="payments" class="grey"><div class="wrap">
+  <div class="head c reveal"><span class="eyebrow">Payments</span><h2>Money in. Money out.<br>Same chat.</h2><p class="lead">You never have to learn a payment screen. Tell us the amount and we handle the rest.</p></div>
+  <div class="two">
+    <div class="pay reveal"><h3>To deposit</h3><ol><li>Tell us how much you want to add.</li><li>Pay to the UPI ID or bank details we send.</li><li>Share the payment screenshot. Your balance updates.</li></ol><p class="tm">Minimum deposit ₹500.</p></div>
+    <div class="pay reveal"><h3>To withdraw</h3><ol><li>Tell us the amount you want to take out.</li><li>Send your UPI ID or bank account details.</li><li>We confirm the timing, then send the money.</li></ol><p class="tm">Ask for a withdrawal at any hour.</p></div>
+  </div>
+  <div class="methods reveal"><span>UPI</span><span>Google Pay</span><span>PhonePe</span><span>Paytm</span><span>Bank transfer (IMPS)</span></div>
+</div></section>
+
 <section id="compare"><div class="wrap">
-  <div class="center reveal" style="margin-bottom:0"><span class="eyebrow">Compare</span><h2>What you can expect.</h2><p class="body-large">How we do things, next to what players often run into elsewhere.</p></div>
+  <div class="head c reveal"><span class="eyebrow">Compare</span><h2>What you can expect.</h2><p class="lead">How we do things, next to what players often run into elsewhere.</p></div>
   <div class="cmp reveal">
     <div class="col lab"><h4>&nbsp;</h4><div>Getting your ID</div><div>Support</div><div>Withdrawals</div><div>Payments</div><div>Limits</div></div>
     <div class="col us"><h4>PitchKing</h4><div data-l="Getting your ID">A few minutes, in one chat</div><div data-l="Support">A real person, 24/7</div><div data-l="Withdrawals">Timing confirmed first</div><div data-l="Payments">UPI, wallets, bank transfer</div><div data-l="Limits">Told upfront</div></div>
@@ -242,41 +404,27 @@ footer .wrap{padding:32px 24px 110px;display:flex;gap:16px;align-items:flex-star
 </div></section>
 
 <section id="safe" class="dark"><div class="wrap">
-  <div class="center reveal"><span class="eyebrow">Peace of mind</span><h2>Safe and<br>straightforward.</h2></div>
-  <div class="grid">
-    <div class="reveal"><div class="tile">🔒</div><h4>Private details</h4><p>Your details stay in your chat with us.</p></div>
-    <div class="reveal"><div class="tile">🧾</div><h4>Clear payouts</h4><p>Limits and timing told before you pay.</p></div>
-    <div class="reveal"><div class="tile">💬</div><h4>Real support</h4><p>A person answers, in Hindi or English.</p></div>
-    <div class="reveal"><div class="tile">🛑</div><h4>Responsible play</h4><p>Pause or close your ID any time.</p></div>
+  <div class="head reveal"><span class="eyebrow">Peace of mind</span><h2>Safe and straightforward.</h2><p class="lead">Playing should be fun. These are the rules we hold ourselves to.</p></div>
+  <div class="safe">
+    <div class="s reveal"><svg class="ic" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><h3>Private details</h3><p>Your name, number and payment details stay in your chat with us.</p></div>
+    <div class="s reveal"><svg class="ic" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg><h3>Clear payouts</h3><p>We tell you limits and timing before you deposit or withdraw.</p></div>
+    <div class="s reveal"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><h3>Real support</h3><p>A person answers on WhatsApp, in Hindi or English.</p></div>
+    <div class="s reveal"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9v6M15 9v6"/></svg><h3>Responsible play</h3><p>Set your own budget. Ask us any time to pause or close your ID.</p></div>
   </div>
 </div></section>
 
-<section id="start"><div class="wrap">
-  <div class="pcard reveal">
-    <span class="eyebrow">Get started</span>
-    <h2>Choose your first deposit.</h2>
-    <div class="tiers">
-      <div class="tier"><strong>Starter</strong><span class="price">₹500</span><span class="fin">Trying it for the first time</span><a class="btn btn--blue btn--sm" data-wa="Hi, I want a new Cricket ID. First deposit ₹500.">Get ID</a></div>
-      <div class="tier"><strong>Regular</strong><span class="price">₹1,000</span><span class="fin">Most players start here</span><a class="btn btn--blue btn--sm" data-wa="Hi, I want a new Cricket ID. First deposit ₹1,000.">Get ID</a></div>
-      <div class="tier"><strong>Pro</strong><span class="price">₹5,000+</span><span class="fin">Higher limits from day one</span><a class="btn btn--blue btn--sm" data-wa="Hi, I want a new Cricket ID. First deposit ₹5,000 or more.">Get ID</a></div>
-    </div>
-  </div>
-  <div class="offer reveal">
-    <div><h2>Ask about today's welcome offer.</h2><p>Offers change with the season. We'll tell you exactly what you get, with the terms, before you deposit.</p></div>
-    <a class="btn btn--blue" data-wa="Hi, what is today's welcome offer?">Check offer</a>
-  </div>
-</div></section>
-
-<section id="faq"><div class="wrap" style="padding-top:24px">
-  <div class="center reveal"><h2>Questions? Answers.</h2></div>
-  <div class="faq">
+<section id="faq"><div class="wrap fq">
+  <aside class="reveal"><span class="eyebrow">FAQ</span><h2>Questions?<br>Answers.</h2><p class="lead">Can't see yours here? Ask us directly. We reply in minutes.</p><a class="btn btn--blue" data-wa="Hi, I have a question about getting a Cricket ID">Ask on WhatsApp</a></aside>
+  <div class="reveal">
     <details open><summary>What is a cricket ID?</summary><p>It's your personal login (username and password) for an online cricket and games platform. We create it for you and send it on WhatsApp.</p></details>
     <details><summary>How long does it take?</summary><p>Usually about 2 minutes once you message us and your first deposit is confirmed.</p></details>
+    <details><summary>How much do I need to start?</summary><p>The minimum first deposit is ₹500. You can add more whenever you like.</p></details>
     <details><summary>Can I use one ID for cricket and casino games?</summary><p>Yes. The same ID and balance work for cricket, other sports, live casino and card games.</p></details>
     <details><summary>Which matches can I play on?</summary><p>IPL, T20 and ODI World Cups, WPL, Big Bash, Tests, domestic cricket, plus football and tennis.</p></details>
     <details><summary>How can I pay?</summary><p>UPI, Google Pay, PhonePe, Paytm or a bank transfer (IMPS). Send the payment screenshot in the chat.</p></details>
     <details><summary>How do I withdraw?</summary><p>Send a request in the same WhatsApp chat with your amount and bank or UPI details. We'll confirm the timing with you.</p></details>
     <details><summary>Can I ask for a specific platform?</summary><p>Yes. Tell us the platform you prefer when you message us and we'll confirm if we can set it up.</p></details>
+    <details><summary>I forgot my password. What now?</summary><p>Message us from the same WhatsApp number you used to get the ID and we'll help you reset it.</p></details>
     <details><summary>Is my information safe?</summary><p>Your details are used only to create and run your ID. We don't share them with anyone for marketing.</p></details>
     <details><summary>Is there an age limit?</summary><p>Yes. You must be 18 or older, and it's your responsibility to check that online gaming is allowed where you live.</p></details>
   </div>
@@ -284,34 +432,54 @@ footer .wrap{padding:32px 24px 110px;display:flex;gap:16px;align-items:flex-star
 
 <section class="dark final"><div class="wrap reveal">
   <h2>Your ID is one<br>message away.</h2>
-  <p class="body-large">We're online right now. Say hi and we'll take it from there.</p>
-  <a class="btn btn--light" data-wa="Hi, I want a new Cricket ID">Get My ID <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></a>
+  <p class="lead">We're online right now. Say hi and we'll take it from there.</p>
+  <div class="actions"><a class="btn btn--wa btn--lg" data-wa="Hi, I want a new Cricket ID">Get ID on WhatsApp</a></div>
 </div></section>
 </main>
 
 <footer><div class="wrap">
-  <div class="age">18+</div>
-  <p>For adults aged 18 and over only. Playing involves financial risk and can be addictive — play responsibly and only with money you can afford to lose. Check the laws in your state before you play. © <span id="y"></span> PitchKing.</p>
+  <div class="fcols">
+    <div><a class="brand" href="#"><i></i>PitchKing</a><p>Cricket IDs on WhatsApp, with real human support around the clock.</p></div>
+    <div><h5>Learn</h5><a href="#overview">What is a cricket ID</a><a href="#how">How it works</a><a href="#terms">Key words</a></div>
+    <div><h5>Play</h5><a href="#tournaments">Tournaments</a><a href="#markets">Markets</a><a href="#payments">Payments</a></div>
+    <div><h5>Help</h5><a href="#faq">FAQ</a><a href="#safe">Safe play</a><a data-wa="Hi, I need help with my Cricket ID">WhatsApp support</a></div>
+  </div>
+  <div class="legal"><div class="age">18+</div><p>For adults aged 18 and over only. Playing involves financial risk and can be addictive — play responsibly and only with money you can afford to lose. Check the laws in your state before you play. © <span id="y"></span> PitchKing.</p></div>
 </div></footer>
-<div class="sticky"><a class="btn btn--blue" data-wa="Hi, I want a new Cricket ID">Get my ID on WhatsApp</a></div>
+<div class="sticky" id="sticky"><span>Get your cricket ID<small>About 2 minutes · 18+</small></span><a class="btn btn--wa" data-wa="Hi, I want a new Cricket ID">WhatsApp us</a></div>
 
 <script>
 // ▼ Change this to your WhatsApp number (country code + number, no + or spaces)
 const WHATSAPP = "910000000000";
-document.querySelectorAll("[data-wa]").forEach(a => { a.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(a.dataset.wa); a.target = "_blank"; a.rel = "noopener"; });
+const wa = t => "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(t);
+document.querySelectorAll("[data-wa]").forEach(a => { a.href = wa(a.dataset.wa); a.target = "_blank"; a.rel = "noopener"; });
 document.getElementById("y").textContent = new Date().getFullYear();
 
-// reveal on scroll
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
-document.querySelectorAll(".reveal").forEach((el, i) => { el.style.transitionDelay = (i % 4) * 70 + "ms"; io.observe(el); });
-
-// nav switches between dark and light with the section under it
-const nav = document.getElementById("nav"), secs = [...document.querySelectorAll("main > section")];
-function theme(){
-  const s = secs.find(s => { const r = s.getBoundingClientRect(); return r.top <= 32 && r.bottom > 32; });
-  nav.classList.toggle("light", !!s && !s.classList.contains("dark"));
+// message builder
+const pick = k => document.querySelector(`[data-k=${k}] .on`).textContent;
+function build(){
+  const t = `Hi, I want a new Cricket ID for ${pick("game")}. First deposit ${pick("amt")}, paying by ${pick("pay")}.`;
+  document.getElementById("msg").textContent = t; document.getElementById("go").href = wa(t);
 }
-addEventListener("scroll", theme, { passive: true }); theme();
+document.querySelectorAll(".opts").forEach(o => o.addEventListener("click", e => {
+  if (e.target.tagName !== "BUTTON") return;
+  o.querySelectorAll("button").forEach(b => b.classList.remove("on")); e.target.classList.add("on"); build();
+}));
+build();
+
+// reveal on scroll
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .1 });
+document.querySelectorAll(".reveal").forEach((el, i) => { el.style.transitionDelay = (i % 4) * 60 + "ms"; io.observe(el); });
+
+// nav theme follows the section under it; sticky bar appears after the hero
+const nav = document.getElementById("nav"), sticky = document.getElementById("sticky"), hero = document.getElementById("hero");
+const secs = [...document.querySelectorAll("main > section")];
+function onScroll(){
+  const s = secs.find(s => { const r = s.getBoundingClientRect(); return r.top <= 30 && r.bottom > 30; });
+  nav.classList.toggle("light", !!s && !s.classList.contains("dark"));
+  sticky.classList.toggle("show", hero.getBoundingClientRect().bottom < 200);
+}
+addEventListener("scroll", onScroll, { passive: true }); onScroll();
 </script>
 </body>
 </html>
